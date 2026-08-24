@@ -398,6 +398,7 @@ body {
 }
 
 .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+.body-layout { display: flex; align-items: stretch; flex: 1; }
 
 /* ---------- Cabeçalho ---------- */
 .topbar {
@@ -451,29 +452,38 @@ select.month-select {
 }
 .theme-toggle:hover { background: var(--ledger-tint); }
 
-/* ---------- Abas (divisórias de fichário) ---------- */
-.tabs {
-  display: flex; gap: 3px; padding: 10px 28px 0; background: var(--surface-0);
-  overflow-x: auto;
+/* ---------- Menu lateral (divisórias de fichário) ---------- */
+.sidebar {
+  display: flex; flex-direction: column; gap: 3px;
+  width: 216px; flex: none; padding: 18px 12px;
+  background: var(--surface-0); border-right: 2px solid var(--ledger);
 }
 .tab-btn {
   appearance: none; background: var(--surface-2); color: var(--text-secondary);
-  border: 1px solid var(--border); border-bottom: none;
-  padding: 9px 16px 8px; font: 600 13px var(--font-display); letter-spacing: .02em;
-  cursor: pointer; white-space: nowrap;
-  border-radius: 7px 7px 0 0;
-  position: relative; top: 1px;
+  border: 1px solid var(--border);
+  padding: 10px 14px; font: 600 13px var(--font-display); letter-spacing: .02em;
+  cursor: pointer; white-space: nowrap; text-align: left;
+  border-radius: 7px;
   transition: color .12s, background .12s;
 }
 .tab-btn:hover { color: var(--text-primary); background: var(--surface-1); }
 .tab-btn.active {
   color: var(--ledger-deep); background: var(--surface-1);
   border-color: var(--border-strong);
-  box-shadow: 0 -2px 0 var(--ledger) inset;
+  box-shadow: -3px 0 0 var(--ledger) inset;
 }
 main { flex: 1; padding: 26px 28px 40px; max-width: 1180px; width: 100%; margin: 0 auto; }
 .view { display: none; }
 .view.active { display: block; }
+@media (max-width: 760px) {
+  .body-layout { flex-direction: column; }
+  .sidebar {
+    width: auto; flex-direction: row; height: auto; position: static;
+    padding: 10px 14px 0; border-right: none;
+    border-bottom: 2px solid var(--ledger); overflow-x: auto;
+  }
+  .tab-btn { border-radius: 7px 7px 0 0; }
+}
 
 /* ---------- Cartões-de-razão ---------- */
 .card {
@@ -675,21 +685,23 @@ a:hover { text-decoration-color: currentColor; }
     <button class="theme-toggle" id="btnTheme" title="Alternar tema">🌓 Tema</button>
   </header>
 
-  <nav class="tabs" id="tabs">
-    <button class="tab-btn active" data-view="overview">Visão geral</button>
-    <button class="tab-btn" data-view="transactions">Lançamentos</button>
-    <button class="tab-btn" data-view="import">Importar</button>
-    <button class="tab-btn" data-view="categories">Categorias</button>
-    <button class="tab-btn" data-view="compare">Comparativo</button>
-  </nav>
+  <div class="body-layout">
+    <nav class="sidebar" id="tabs">
+      <button class="tab-btn active" data-view="overview">Visão geral</button>
+      <button class="tab-btn" data-view="transactions">Lançamentos</button>
+      <button class="tab-btn" data-view="import">Importar</button>
+      <button class="tab-btn" data-view="categories">Categorias</button>
+      <button class="tab-btn" data-view="compare">Comparativo</button>
+    </nav>
 
-  <main>
-    <section class="view active" id="view-overview"></section>
-    <section class="view" id="view-transactions"></section>
-    <section class="view" id="view-import"></section>
-    <section class="view" id="view-categories"></section>
-    <section class="view" id="view-compare"></section>
-  </main>
+    <main>
+      <section class="view active" id="view-overview"></section>
+      <section class="view" id="view-transactions"></section>
+      <section class="view" id="view-import"></section>
+      <section class="view" id="view-categories"></section>
+      <section class="view" id="view-compare"></section>
+    </main>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
